@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5" style="max-width:640px;">
+  <h3 class="fw-bold mb-4">Track Order {{ order.order_number }}</h3>
+  <div class="zozoo-card card p-4">
+    {% for step, label in order.Status.choices %}
+      {% if step != 'cancelled' %}
+        <div class="tracking-step {% if order.status == step %}active{% elif order.status_history.all|length > 0 %}done{% endif %}">
+          <div class="dot"></div>
+          <strong>{{ label }}</strong>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

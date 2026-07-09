@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h3 class="fw-bold mb-4">My Orders</h3>
+  {% for order in orders %}
+    <div class="zozoo-card card p-4 mb-3 d-flex flex-row justify-content-between align-items-center">
+      <div>
+        <h6 class="fw-bold mb-1">{{ order.restaurant.name }} — {{ order.order_number }}</h6>
+        <p class="text-muted small mb-0">{{ order.placed_at }} • {{ order.get_status_display }} • ₹{{ order.total }}</p>
+      </div>
+      <a href="{% url 'orders:track' order.order_number %}" class="btn btn-outline-zozoo btn-sm">Track</a>
+    </div>
+  {% empty %}
+    <p class="text-muted">You haven't placed any orders yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

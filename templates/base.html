@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SITE_NAME }} - {{ SITE_TAGLINE }}{% endblock %}</title>
+  <meta name="description" content="{{ SITE_TAGLINE }} — order food online from the best restaurants near you.">
+  <meta property="og:title" content="{{ SITE_NAME }}">
+  <meta property="og:description" content="{{ SITE_TAGLINE }}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg zozoo-navbar py-3">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'core:home' %}"><i class="bi bi-egg-fried"></i> {{ SITE_NAME }}</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'restaurants:list' %}">Restaurants</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
+        </ul>
+        <form class="d-flex me-3" action="{% url 'core:search' %}" method="get">
+          <input class="form-control me-2" type="search" name="q" placeholder="Search food or restaurants...">
+        </form>
+        <ul class="navbar-nav align-items-lg-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="{% url 'cart:view' %}">
+              <i class="bi bi-cart3 fs-5"></i>
+              {% if cart_total_items %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ cart_total_items }}</span>
+              {% endif %}
+            </a>
+          </li>
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="{% url 'notifications:view' %}">
+                <i class="bi bi-bell fs-5"></i>
+                {% if unread_notifications_count %}
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ unread_notifications_count }}</span>
+                {% endif %}
+              </a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'wishlist:view' %}"><i class="bi bi-heart fs-5"></i></a></li>
+          {% endif %}
+          {% if user.is_authenticated %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-5"></i></a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">My Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'orders:my-orders' %}">My Orders</a></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:address-list' %}">Saved Addresses</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:logout' %}">Logout</a></li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="btn btn-zozoo btn-sm" href="{% url 'accounts:login' %}">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="zozoo-footer mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>{{ SITE_NAME }}</h5>
+          <p>{{ SITE_TAGLINE }}</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Company</h5>
+          <p><a href="{% url 'core:about' %}">About Us</a></p>
+          <p><a href="{% url 'core:contact' %}">Contact</a></p>
+          <p><a href="{% url 'core:faq' %}">FAQ</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Legal</h5>
+          <p><a href="{% url 'core:privacy-policy' %}">Privacy Policy</a></p>
+          <p><a href="{% url 'core:terms' %}">Terms &amp; Conditions</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Connect</h5>
+          <p><a href="{{ SITE_GITHUB }}" target="_blank"><i class="bi bi-github"></i> GitHub</a></p>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <p class="text-center mb-0 small">{{ SITE_COPYRIGHT }}</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

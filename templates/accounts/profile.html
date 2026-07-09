@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-4">
+      <div class="zozoo-card card p-4 text-center">
+        <i class="bi bi-person-circle" style="font-size:5rem;color:var(--zozoo-primary);"></i>
+        <h5 class="fw-bold mt-2">{{ user_obj.username }}</h5>
+        <p class="text-muted">{{ user_obj.email }}</p>
+        <span class="zozoo-badge mx-auto">{{ user_obj.get_role_display }}</span>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="zozoo-card card p-4">
+        <h5 class="fw-bold mb-3">Account Details</h5>
+        <p><strong>Phone:</strong> {{ user_obj.phone|default:"—" }}</p>
+        <p><strong>Wallet Balance:</strong> ₹{{ user_obj.wallet_balance }}</p>
+        <p><strong>Referral Code:</strong> {{ user_obj.referral_code }}</p>
+        <a href="{% url 'accounts:address-list' %}" class="btn btn-outline-zozoo btn-sm">Manage Addresses</a>
+        <a href="{% url 'orders:my-orders' %}" class="btn btn-outline-zozoo btn-sm">My Orders</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

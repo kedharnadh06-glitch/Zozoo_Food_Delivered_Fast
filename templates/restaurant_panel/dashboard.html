@@ -1,0 +1,47 @@
+{% extends "restaurant_panel/base_panel.html" %}
+{% block panel_content %}
+<h3 class="fw-bold mb-4">{{ restaurant.name }} — Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Total Orders</p><h4 class="fw-bold">{{ stats.total_orders }}</h4></div></div>
+  <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Revenue (30d)</p><h4 class="fw-bold">₹{{ stats.revenue_30d }}</h4></div></div>
+  <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Pending Orders</p><h4 class="fw-bold">{{ stats.pending_orders }}</h4></div></div>
+  <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Avg. Rating</p><h4 class="fw-bold"><i class="bi bi-star-fill text-warning"></i> {{ stats.avg_rating }}</h4></div></div>
+</div>
+
+<div class="zozoo-card card p-4 mb-4">
+  <h6 class="fw-bold mb-3">Revenue — Last 7 Days</h6>
+  <canvas id="revenueChart" height="90"></canvas>
+</div>
+
+<div class="zozoo-card card p-4">
+  <h6 class="fw-bold mb-3">Recent Orders</h6>
+  <table class="table">
+    <thead><tr><th>Order #</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for o in recent_orders %}
+        <tr><td>{{ o.order_number }}</td><td>{{ o.user.username }}</td><td><span class="badge bg-secondary">{{ o.get_status_display }}</span></td><td>₹{{ o.total }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-muted">No orders yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script>
+  const ctx = document.getElementById('revenueChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [{% for d in daily_revenue %}"{{ d.day }}",{% endfor %}],
+      datasets: [{
+        label: 'Revenue (₹)',
+        data: [{% for d in daily_revenue %}{{ d.total }},{% endfor %}],
+        backgroundColor: '#FF6B35',
+        borderRadius: 8,
+      }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+</script>
+{% endblock %}

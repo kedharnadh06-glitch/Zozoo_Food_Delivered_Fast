@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="zozoo-auth-wrapper">
+  <div class="zozoo-glass-card" style="max-width:460px;">
+    <h2 class="text-center mb-4"><i class="bi bi-egg-fried"></i> Join {{ SITE_NAME }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">{{ form.username }}</div>
+      <div class="mb-3">{{ form.email }}</div>
+      <div class="mb-3">{{ form.phone }}</div>
+      <div class="mb-3">{{ form.password }}</div>
+      <div class="mb-3">{{ form.password2 }}</div>
+      {% if form.errors %}
+        <div class="alert alert-danger py-2">
+          {% for field in form %}{% for error in field.errors %}{{ error }}<br>{% endfor %}{% endfor %}
+          {% for error in form.non_field_errors %}{{ error }}<br>{% endfor %}
+        </div>
+      {% endif %}
+      <button type="submit" class="btn btn-zozoo w-100 mb-3">Create Account</button>
+    </form>
+    <p class="text-center small mb-0">
+      Already have an account? <a href="{% url 'accounts:login' %}" class="text-white fw-bold">Login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

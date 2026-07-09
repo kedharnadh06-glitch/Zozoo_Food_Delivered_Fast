@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="zozoo-hero py-4">
+  <div class="container text-center">
+    <h2 class="fw-bold">{{ restaurant.name }}</h2>
+    <p class="mb-0">{{ restaurant.city }} • ₹{{ restaurant.avg_cost_for_two }} for two • <i class="bi bi-star-fill"></i> {{ restaurant.avg_rating }} ({{ restaurant.total_ratings }} ratings)</p>
+  </div>
+</div>
+<div class="container py-5">
+  <div class="row g-2 mb-4">
+    {% for c in categories %}
+      <div class="col-auto"><a href="#cat-{{ c.id }}" class="btn btn-outline-zozoo btn-sm">{{ c.name }}</a></div>
+    {% endfor %}
+  </div>
+
+  {% for c in categories %}
+    <h5 id="cat-{{ c.id }}" class="fw-bold mt-4 mb-3">{{ c.name }}</h5>
+    <div class="row g-3">
+      {% for item in menu_items %}
+        {% if item.category_id == c.id %}
+          <div class="col-md-6">
+            <div class="zozoo-card card flex-row p-3">
+              <div class="flex-grow-1">
+                <span class="badge {% if item.food_type == 'veg' %}bg-success{% else %}bg-danger{% endif %} mb-1">{{ item.get_food_type_display }}</span>
+                <h6 class="fw-bold mb-1">{{ item.name }}</h6>
+                <p class="text-muted small mb-2">{{ item.description|truncatewords:15 }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>₹{{ item.effective_price }}</strong>
+                  <a href="{% url 'cart:add' item.id %}" class="btn btn-zozoo btn-sm">Add +</a>
+                </div>
+              </div>
+              {% if item.image %}<img src="{{ item.image.url }}" style="width:100px;height:100px;object-fit:cover;border-radius:12px;" alt="{{ item.name }}">{% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

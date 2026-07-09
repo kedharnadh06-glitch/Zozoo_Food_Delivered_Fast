@@ -1,0 +1,221 @@
+/* ============================================
+   ZOZOO — Design tokens & global styles
+   ============================================ */
+:root {
+  --zozoo-primary: #FF6B35;
+  --zozoo-primary-dark: #e2551f;
+  --zozoo-dark: #1E293B;
+  --zozoo-bg: #F8FAFC;
+  --zozoo-card: #FFFFFF;
+  --zozoo-text-muted: #64748B;
+  --zozoo-success: #16A34A;
+  --zozoo-danger: #DC2626;
+  --zozoo-radius: 16px;
+  --zozoo-shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+  --zozoo-shadow-hover: 0 16px 40px rgba(255, 107, 53, 0.18);
+}
+
+body {
+  background: var(--zozoo-bg);
+  color: var(--zozoo-dark);
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.zozoo-navbar {
+  background: var(--zozoo-card);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.zozoo-navbar .navbar-brand {
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--zozoo-primary) !important;
+  letter-spacing: -0.5px;
+}
+.zozoo-navbar .nav-link {
+  font-weight: 500;
+  color: var(--zozoo-dark) !important;
+  transition: color .2s ease;
+}
+.zozoo-navbar .nav-link:hover { color: var(--zozoo-primary) !important; }
+
+/* ---------- Buttons ---------- */
+.btn-zozoo {
+  background: var(--zozoo-primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-zozoo:hover {
+  background: var(--zozoo-primary-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--zozoo-shadow-hover);
+}
+.btn-outline-zozoo {
+  border: 2px solid var(--zozoo-primary);
+  color: var(--zozoo-primary);
+  border-radius: 12px;
+  font-weight: 600;
+  background: transparent;
+}
+.btn-outline-zozoo:hover { background: var(--zozoo-primary); color: #fff; }
+
+/* ---------- Hero ---------- */
+.zozoo-hero {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8C61 50%, #FFB088 100%);
+  border-radius: 0 0 40px 40px;
+  color: #fff;
+  padding: 5rem 0 6rem;
+}
+.zozoo-hero h1 {
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: -1px;
+}
+.zozoo-hero .search-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--zozoo-shadow);
+  padding: 0.5rem;
+}
+.zozoo-hero .search-box input {
+  border: none;
+  outline: none;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ---------- Cards ---------- */
+.zozoo-card {
+  background: var(--zozoo-card);
+  border-radius: var(--zozoo-radius);
+  box-shadow: var(--zozoo-shadow);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+  border: none;
+}
+.zozoo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--zozoo-shadow-hover);
+}
+.zozoo-card img { height: 170px; object-fit: cover; width: 100%; }
+.zozoo-card .card-body { padding: 1.1rem; }
+.zozoo-badge {
+  background: var(--zozoo-primary);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  font-weight: 600;
+}
+.zozoo-rating {
+  background: var(--zozoo-success);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- Category pill ---------- */
+.category-pill {
+  background: #fff;
+  border-radius: var(--zozoo-radius);
+  box-shadow: var(--zozoo-shadow);
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  transition: transform .2s ease;
+}
+.category-pill:hover { transform: translateY(-4px); }
+.category-pill i { font-size: 1.8rem; color: var(--zozoo-primary); }
+
+/* ---------- Glassmorphism auth ---------- */
+.zozoo-auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1E293B 0%, #FF6B35 100%);
+  padding: 2rem;
+}
+.zozoo-glass-card {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  color: #fff;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+.zozoo-glass-card h2 { font-weight: 800; }
+.zozoo-glass-card .form-control {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  border-radius: 12px;
+}
+.zozoo-glass-card .form-control::placeholder { color: rgba(255,255,255,0.7); }
+.zozoo-glass-card .form-control:focus {
+  background: rgba(255,255,255,0.22);
+  border-color: #fff;
+  box-shadow: none;
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.zozoo-footer {
+  background: var(--zozoo-dark);
+  color: #cbd5e1;
+  padding: 3rem 0 1.5rem;
+}
+.zozoo-footer h5 { color: #fff; font-weight: 700; }
+.zozoo-footer a { color: #cbd5e1; }
+.zozoo-footer a:hover { color: var(--zozoo-primary); }
+
+/* ---------- Skeleton loading ---------- */
+.skeleton {
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Dark mode ---------- */
+body.dark-mode { background: #0F172A; color: #E2E8F0; }
+body.dark-mode .zozoo-navbar,
+body.dark-mode .zozoo-card,
+body.dark-mode .category-pill { background: #1E293B; color: #E2E8F0; }
+
+/* ---------- Order tracking timeline ---------- */
+.tracking-step { position: relative; padding-left: 2.5rem; padding-bottom: 2rem; }
+.tracking-step::before {
+  content: "";
+  position: absolute; left: 0.4rem; top: 1.6rem; bottom: -0.5rem;
+  width: 2px; background: #E2E8F0;
+}
+.tracking-step:last-child::before { display: none; }
+.tracking-step .dot {
+  position: absolute; left: 0; top: 0.15rem;
+  width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  background: #E2E8F0; border: 3px solid #fff;
+}
+.tracking-step.active .dot { background: var(--zozoo-primary); }
+.tracking-step.done .dot { background: var(--zozoo-success); }

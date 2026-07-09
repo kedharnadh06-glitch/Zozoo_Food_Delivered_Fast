@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">ZOZOO Analytics Dashboard</h3>
+    <div class="d-flex gap-2">
+      <a href="{% url 'dashboard:export-pdf' %}" class="btn btn-outline-zozoo btn-sm"><i class="bi bi-file-earmark-pdf"></i> Export PDF</a>
+      <a href="{% url 'dashboard:export-excel' %}" class="btn btn-outline-zozoo btn-sm"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Total Revenue</p><h4 class="fw-bold">₹{{ stats.total_revenue }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Revenue (30d)</p><h4 class="fw-bold">₹{{ stats.revenue_30d }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Total Orders</p><h4 class="fw-bold">{{ stats.total_orders }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Orders (30d)</p><h4 class="fw-bold">{{ stats.orders_30d }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Customers</p><h4 class="fw-bold">{{ stats.total_customers }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Restaurants</p><h4 class="fw-bold">{{ stats.total_restaurants }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Pending Approvals</p><h4 class="fw-bold text-danger">{{ stats.pending_approvals }}</h4></div></div>
+    <div class="col-md-3"><div class="zozoo-card card p-3"><p class="text-muted small mb-1">Active Riders</p><h4 class="fw-bold">{{ stats.active_riders }}</h4></div></div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <div class="zozoo-card card p-4">
+        <h6 class="fw-bold mb-3">Revenue — Last 14 Days</h6>
+        <canvas id="revenueLineChart" height="90"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="zozoo-card card p-4">
+        <h6 class="fw-bold mb-3">Orders by Status</h6>
+        <canvas id="statusPieChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="zozoo-card card p-4">
+        <h6 class="fw-bold mb-3">Top Restaurants by Revenue</h6>
+        <canvas id="topRestaurantsChart" height="120"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="zozoo-card card p-4">
+        <h6 class="fw-bold mb-3">Top Selling Dishes</h6>
+        <canvas id="topDishesChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="zozoo-card card p-4">
+    <h6 class="fw-bold mb-3">Recent Orders</h6>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Order #</th><th>Customer</th><th>Restaurant</th><th>Status</th><th>Total</th><th>Placed</th></tr></thead>
+        <tbody>
+          {% for o in recent_orders %}
+            <tr>
+              <td>{{ o.order_number }}</td><td>{{ o.user.username }}</td><td>{{ o.restaurant.name }}</td>
+              <td><span class="badge bg-secondary">{{ o.get_status_display }}</span></td>
+              <td>₹{{ o.total }}</td><td>{{ o.placed_at|date:"d M, H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-muted">No orders yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById('revenueLineChart'), {
+    type: 'line',
+    data: {
+      labels: [{% for d in revenue_series %}"{{ d.day|date:'d M' }}",{% endfor %}],
+      datasets: [{
+        label: 'Revenue (₹)',
+        data: [{% for d in revenue_series %}{{ d.total }},{% endfor %}],
+        borderColor: '#FF6B35', backgroundColor: 'rgba(255,107,53,0.15)', fill: true, tension: 0.35,
+      }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('statusPieChart'), {
+    type: 'pie',
+    data: {
+      labels: [{% for s in status_breakdown %}"{{ s.status }}",{% endfor %}],
+      datasets: [{
+        data: [{% for s in status_breakdown %}{{ s.count }},{% endfor %}],
+        backgroundColor: ['#FF6B35', '#1E293B', '#16A34A', '#F59E0B', '#DC2626', '#64748B'],
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('topRestaurantsChart'), {
+    type: 'bar',
+    data: {
+      labels: [{% for r in top_restaurants %}"{{ r.name }}",{% endfor %}],
+      datasets: [{ label: 'Revenue (₹)', data: [{% for r in top_restaurants %}{{ r.revenue|default:0 }},{% endfor %}], backgroundColor: '#FF6B35', borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('topDishesChart'), {
+    type: 'bar',
+    data: {
+      labels: [{% for i in top_menu_items %}"{{ i.name }}",{% endfor %}],
+      datasets: [{ label: 'Orders', data: [{% for i in top_menu_items %}{{ i.total_orders }},{% endfor %}], backgroundColor: '#1E293B', borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+  });
+</script>
+{% endblock %}

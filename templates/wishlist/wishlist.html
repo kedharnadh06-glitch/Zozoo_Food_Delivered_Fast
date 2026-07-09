@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h3 class="fw-bold mb-4"><i class="bi bi-heart-fill text-danger"></i> My Wishlist</h3>
+  <div class="row g-3">
+    {% for item in items %}
+      <div class="col-md-4">
+        <div class="zozoo-card card p-3">
+          {% if item.restaurant %}
+            <a href="{% url 'restaurants:detail' item.restaurant.slug %}" class="text-decoration-none text-dark">
+              <h6 class="fw-bold mb-1">{{ item.restaurant.name }}</h6>
+              <p class="text-muted small mb-0">{{ item.restaurant.city }}</p>
+            </a>
+            <a href="{% url 'wishlist:toggle-restaurant' item.restaurant.id %}" class="text-danger small mt-2">Remove</a>
+          {% elif item.menu_item %}
+            <h6 class="fw-bold mb-1">{{ item.menu_item.name }}</h6>
+            <p class="text-muted small mb-0">{{ item.menu_item.restaurant.name }} • ₹{{ item.menu_item.effective_price }}</p>
+            <a href="{% url 'wishlist:toggle-item' item.menu_item.id %}" class="text-danger small mt-2">Remove</a>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Your wishlist is empty. Tap the heart icon on any restaurant or dish to save it here.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

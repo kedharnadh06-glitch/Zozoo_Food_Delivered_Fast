@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h3 class="fw-bold mb-4">Checkout</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="zozoo-card card p-4 mb-4">
+          <h6 class="fw-bold mb-3">Delivery Address</h6>
+          {% for address in addresses %}
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="address_id" value="{{ address.id }}" {% if forloop.first %}checked{% endif %} required>
+              <label class="form-check-label">{{ address.full_address }}, {{ address.city }} - {{ address.pincode }}</label>
+            </div>
+          {% empty %}
+            <p class="text-muted">No saved addresses. <a href="{% url 'accounts:address-create' %}">Add one</a>.</p>
+          {% endfor %}
+        </div>
+        <div class="zozoo-card card p-4 mb-4">
+          <h6 class="fw-bold mb-3">Payment Method</h6>
+          <div class="form-check mb-2"><input class="form-check-input" type="radio" name="payment_method" value="cod" checked><label class="form-check-label">Cash on Delivery</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="radio" name="payment_method" value="stripe"><label class="form-check-label">Pay with Stripe</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="radio" name="payment_method" value="razorpay"><label class="form-check-label">Pay with Razorpay</label></div>
+        </div>
+        <div class="zozoo-card card p-4">
+          <h6 class="fw-bold mb-3">Coupon & Notes</h6>
+          <input type="text" name="coupon_code" class="form-control mb-2" placeholder="Coupon code (optional)">
+          <textarea name="special_instructions" class="form-control" placeholder="Special instructions"></textarea>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="zozoo-card card p-4">
+          <h6 class="fw-bold mb-3">Order Summary</h6>
+          {% for item in cart.items.all %}
+            <div class="d-flex justify-content-between small mb-2">
+              <span>{{ item.menu_item.name }} x {{ item.quantity }}</span>
+              <span>₹{{ item.line_total }}</span>
+            </div>
+          {% endfor %}
+          <hr>
+          <div class="d-flex justify-content-between fw-bold">
+            <span>Subtotal</span><span>₹{{ cart.subtotal }}</span>
+          </div>
+          <p class="text-muted small mt-2">Delivery fee, platform fee & tax calculated at final step.</p>
+          <button type="submit" class="btn btn-zozoo w-100 mt-3">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

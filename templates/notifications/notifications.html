@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5" style="max-width:700px;">
+  <h3 class="fw-bold mb-4"><i class="bi bi-bell-fill"></i> Notifications</h3>
+  {% for n in notifications %}
+    <div class="zozoo-card card p-3 mb-2 {% if not n.is_read %}border-start border-4 border-warning{% endif %}">
+      <div class="d-flex justify-content-between">
+        <h6 class="fw-bold mb-1">{{ n.title }}</h6>
+        <span class="text-muted small">{{ n.created_at|timesince }} ago</span>
+      </div>
+      <p class="text-muted small mb-0">{{ n.message }}</p>
+      {% if n.link %}<a href="{{ n.link }}" class="small">View details →</a>{% endif %}
+    </div>
+  {% empty %}
+    <p class="text-muted">No notifications yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5" style="max-width:560px;">
+  <h3 class="fw-bold mb-4">Add New Address</h3>
+  <div class="zozoo-card card p-4">
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">{{ form.label.label_tag }} {{ form.label }}</div>
+      <div class="mb-3">{{ form.full_address.label_tag }} {{ form.full_address }}</div>
+      <div class="mb-3">{{ form.landmark.label_tag }} {{ form.landmark }}</div>
+      <div class="row">
+        <div class="col-md-4 mb-3">{{ form.city.label_tag }} {{ form.city }}</div>
+        <div class="col-md-4 mb-3">{{ form.state.label_tag }} {{ form.state }}</div>
+        <div class="col-md-4 mb-3">{{ form.pincode.label_tag }} {{ form.pincode }}</div>
+      </div>
+      <div class="form-check mb-3">{{ form.is_default }} <label class="form-check-label">Set as default</label></div>
+      <button type="submit" class="btn btn-zozoo w-100">Save Address</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

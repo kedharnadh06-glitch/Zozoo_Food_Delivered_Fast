@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h3 class="fw-bold mb-4">Restaurants{% if current_query %} matching "{{ current_query }}"{% endif %}</h3>
+  <form class="row g-2 mb-4" method="get">
+    <div class="col-md-3">
+      <select name="sort" class="form-select" onchange="this.form.submit()">
+        <option value="">Sort by</option>
+        <option value="rating">Rating</option>
+        <option value="cost_low">Cost: Low to High</option>
+        <option value="cost_high">Cost: High to Low</option>
+        <option value="delivery_time">Delivery Time</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" name="veg_only" value="1" onchange="this.form.submit()" {% if request.GET.veg_only %}checked{% endif %}>
+        <label class="form-check-label">Pure Veg only</label>
+      </div>
+    </div>
+  </form>
+
+  <div class="row g-4">
+    {% for r in page_obj %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{% url 'restaurants:detail' r.slug %}" class="text-decoration-none text-dark">
+          <div class="zozoo-card card h-100">
+            {% if r.cover_image %}<img src="{{ r.cover_image.url }}" alt="{{ r.name }}">{% else %}<div class="skeleton" style="height:170px;"></div>{% endif %}
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <h6 class="fw-bold mb-1">{{ r.name }}</h6>
+                <span class="zozoo-rating"><i class="bi bi-star-fill"></i> {{ r.avg_rating }}</span>
+              </div>
+              <p class="text-muted small mb-1">
+                {% for c in r.cuisines.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+              </p>
+              <p class="text-muted small mb-0">{{ r.city }} • ₹{{ r.avg_cost_for_two }} for two • {{ r.min_delivery_time }}-{{ r.max_delivery_time }} min</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-muted">No restaurants found.</p>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>{% endif %}
+        <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>{% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

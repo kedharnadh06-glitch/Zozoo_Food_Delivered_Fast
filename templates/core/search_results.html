@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h3 class="fw-bold mb-4">Search results for "{{ query }}"</h3>
+  <h5 class="fw-bold mt-4">Restaurants</h5>
+  <div class="row g-3 mb-4">
+    {% for r in restaurants %}
+      <div class="col-md-4"><a href="{% url 'restaurants:detail' r.slug %}" class="zozoo-card card p-3 text-decoration-none text-dark d-block">{{ r.name }}</a></div>
+    {% empty %}<p class="text-muted">No restaurants matched.</p>{% endfor %}
+  </div>
+  <h5 class="fw-bold mt-4">Dishes</h5>
+  <div class="row g-3">
+    {% for item in menu_items %}
+      <div class="col-md-4"><div class="zozoo-card card p-3">{{ item.name }} — {{ item.restaurant.name }}</div></div>
+    {% empty %}<p class="text-muted">No dishes matched.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

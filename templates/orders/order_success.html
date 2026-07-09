@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5 text-center">
+  <i class="bi bi-check-circle-fill" style="font-size:5rem;color:var(--zozoo-success);"></i>
+  <h3 class="fw-bold mt-3">Order Placed Successfully!</h3>
+  <p class="text-muted">Your order number is <strong>{{ order.order_number }}</strong></p>
+  <p class="text-muted">Estimated delivery: {{ order.estimated_delivery_at }}</p>
+  <a href="{% url 'orders:track' order.order_number %}" class="btn btn-zozoo mt-3">Track Order</a>
+</div>
+{% endblock %}
